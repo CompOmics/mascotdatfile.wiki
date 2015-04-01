@@ -1,7 +1,7 @@
 # Usage And Examples
 
  * [Introduction](#introduction)
- * [How to parse the peptide hits](#how-to-parse-peptide-hits)
+ * [How to parse the peptide hits](#how-to-parse-the-peptide-hits)
  * [Using MascotDatfile in Maven](#using-mascotdatfile-in-maven)
  * [Project Funding](#project-funding)
 
