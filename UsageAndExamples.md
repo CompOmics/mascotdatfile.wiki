@@ -35,7 +35,7 @@ Also feel free to contact the developers if you have suggestions/enhancements/co
 
 `com.compomics.mascotdatfile.research.script.PeptideHitParser`
 
-### print usage by running the JAR without parameters
+### Print usage by running the JAR without parameters
 
 ```
 $ java -jar mascotdatfile-3.2.11.jar
@@ -50,7 +50,7 @@ $ java -jar mascotdatfile-3.2.11.jar
 	<MascotDatfile> <query number> <spectrum title> <charge state> <peptide> <peptide+PTM> <ionscore> <rank>
 ```
 
-### example usage
+### Example usage
 ```
 $ java -jar mascotdatfile-3.2.11.jar 0.05 /tmp/test_peptidehitparser.txt /tmp/mascot/results/directory/F004071.dat
 
@@ -58,13 +58,13 @@ $ java -jar mascotdatfile-3.2.11.jar 0.05 /tmp/test_peptidehitparser.txt /tmp/ma
 	Successfully parsed 77 PSMs from 56 (1000) Queries above alpha 0.05
 ```
 
-### example output
+### Example output
 ```
 	F004071.dat;3;51008_1.6.1mox_9087_210.mgf;3+;PAQEVYR;Ace-PAQ<Dam>EVYR-COOH;6.66;1;
 	F004071.dat;3;51008_1.6.1mox_9087_210.mgf;3+;PAQEVYR;PAQEVYR-COOH;6.66;2;
 ```
 
-### notes
+### Note
 If you want to include -ALL- the PeptideHits, then set alpha to '100000000' which will produce a negative confidence threshold. As the IonScore is by definition positive, all PeptideHits will be included.
 
 [Go to top of page](#usage-and-examples)
