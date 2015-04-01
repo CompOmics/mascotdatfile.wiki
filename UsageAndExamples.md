@@ -3,7 +3,7 @@
  * [Introduction](#introduction)
  * [How to parse the peptide hits](#how-to-parse-the-peptide-hits)
  * [Using MascotDatfile in Maven](#using-mascotdatfile-in-maven)
- * [Project Funding](#project-funding)
+ * [Example code](#example-code)
 
 ----
 
@@ -27,6 +27,8 @@ The library was written by Kenny Helsens (kenny.helsens@UGent.be) and you can co
 
 Also feel free to contact the developers if you have suggestions/enhancements/comments to library.
 
+[Go to top of page](#usage-and-examples)
+
 ----
 
 ## How to parse the peptide hits
@@ -48,7 +50,6 @@ $ java -jar mascotdatfile-3.2.11.jar
 	<MascotDatfile> <query number> <spectrum title> <charge state> <peptide> <peptide+PTM> <ionscore> <rank>
 ```
 
-
 ### example usage
 ```
 $ java -jar mascotdatfile-3.2.11.jar 0.05 /tmp/test_peptidehitparser.txt /tmp/mascot/results/directory/F004071.dat
@@ -65,6 +66,8 @@ $ java -jar mascotdatfile-3.2.11.jar 0.05 /tmp/test_peptidehitparser.txt /tmp/ma
 
 ### notes
 If you want to include -ALL- the PeptideHits, then set alpha to '100000000' which will produce a negative confidence threshold. As the IonScore is by definition positive, all PeptideHits will be included.
+
+[Go to top of page](#usage-and-examples)
 
 ----
 
@@ -100,3 +103,122 @@ Add the following code into your `pom.xml` file:
 Update the version number (X.Y.Z) to latest released version.
 
 Note that the [repository](http://genesis.ugent.be/maven2/com/compomics/mascotdatfile/) can be manually accessed to download the *src* or *javadocs*.
+
+[Go to top of page](#usage-and-examples)
+
+----
+
+## Example code
+
+```
+public class ExampleWiki1 {
+    public ExampleWiki1(String aFileName) {
+
+        String file = aFileName;
+
+        // Define the separator
+        char separator = ',';
+
+        // Ready to go!
+        MascotDatfileInf iMascotDatfile = null;
+
+        // log the status.
+        System.out.println("Processing " + file);
+
+        // Create a new MascotDatfile instance for each filename in the Input array.
+        iMascotDatfile = MascotDatfileFactory.create(file, MascotDatfileType.MEMORY);
+
+        // Fetch the QueryToPeptideMap. This indexes all queries.
+        // From 1 to n number of spectra in the corresponding datfile.
+
+        QueryToPeptideMapInf lQueryToPeptideMap = iMascotDatfile.getQueryToPeptideMap();
+        // Also explore other methods on the QueryToPeptideMap!!!
+
+        ArrayList list = null;
+
+        // This Vector retrieves the best PeptideHit for each Query.
+        // The Vector is zero based.
+        // ex: Vector[0] contains the peptidehit of Query 1, etc.
+        Vector lBestPeptideHits = lQueryToPeptideMap.getAllPeptideHitsAboveIdentityThreshold();
+
+        // A - Iterate over all ProteinIDs
+        Iterator iter = iMascotDatfile.getProteinMap().getProteinIDIterator();
+        ProteinID lProteinID = null;
+        while (iter.hasNext()) {
+            String item = "";
+
+            String lAccession = iter.next().toString();
+            lProteinID = iMascotDatfile.getProteinMap().getProteinID(lAccession);
+
+            // Collect information for current protein.
+            item = "PROTEIN" + separator
+                    + lAccession + separator
+                    + lProteinID.getQueryNumbers().length + separator
+                    + lProteinID.getDescription();
+
+            // Print to system outputstream
+            System.out.println(item);
+        }
+
+        // B - Iterate over all PeptideHits.
+        for (int j = 0; j < lBestPeptideHits.size(); j++) {
+            PeptideHit lPeptideHit = (PeptideHit) lBestPeptideHits.elementAt(j);
+            // CSV output array.
+
+            if (lPeptideHit != null) {
+                // 1. MS/MS Spectrum filename.
+                // 2. Modified PeptideSequence
+                // 3. IonScore
+                // 4. 95% Identity Threshold
+                // 5. Number of ProteinHits
+                // 6a. Protein i accession
+                // 6b. Protein i description
+                // etc. for n proteins.
+
+                // As a Peptide can come from multiple proteins, it can have multiple proteinhits.
+                ArrayList lProteins = lPeptideHit.getProteinHits();
+
+                for (int k = 0; k < lProteins.size(); k++) {
+                    list = new ArrayList();
+
+                    ProteinHit lProteinHit = (ProteinHit) lProteins.get(k);
+                    String lAccession = lProteinHit.getAccession();
+                    // The protein description come from another part of the Mascot Result file.
+                    // The ProteinMap also keeps track how many peptides refer to a Protein, mind that protein inference is not regarded at all!
+                    // 6a.
+                    list.add(lAccession);
+                    list.add("PEPTIDE");
+
+                    // 1.
+                    list.add(((Query) iMascotDatfile.getQueryList().get(j)).getFilename());
+
+                    // 2.
+                    list.add(lPeptideHit.getModifiedSequence());
+
+                    // 3.
+                    list.add(lPeptideHit.getIonsScore());
+
+                    // 4.
+                    list.add(lPeptideHit.calculateIdentityThreshold(0.05));
+
+                    String lResult = "";
+                    for (Object item : list) {
+                        lResult = lResult + item + separator;
+                    }
+
+                    System.out.println(lResult);
+
+                }
+            }
+        }
+        iMascotDatfile.finish();
+
+    }
+
+    public static void main(String[] args) {
+        new ExampleWiki1("/home/myfolder/mydatfile.dat");
+    }
+}
+```
+
+[Go to top of page](#usage-and-examples)
