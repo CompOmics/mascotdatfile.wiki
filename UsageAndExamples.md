@@ -2,7 +2,7 @@
 
  * [Introduction](#introduction)
  * [How to parse the peptide hits](#how-to-parse-peptide-hits)
- * [Usage](#usage)
+ * [Using MascotDatfile in Maven](#using-mascotdatfile-in-maven)
  * [Project Funding](#project-funding)
 
 ----
@@ -34,8 +34,8 @@ Also feel free to contact the developers if you have suggestions/enhancements/co
 `com.compomics.mascotdatfile.research.script.PeptideHitParser`
 
 ### print usage by running the JAR without parameters
-<code language="xml">
 
+```
 $ java -jar mascotdatfile-3.2.11.jar
 	SimpleParser arguments:	 <alpha> <output> <input 1> [<input 2> <input 3> ... <input n>]
 		
@@ -46,29 +46,57 @@ $ java -jar mascotdatfile-3.2.11.jar
 
 	Output structure:
 	<MascotDatfile> <query number> <spectrum title> <charge state> <peptide> <peptide+PTM> <ionscore> <rank>
-
-</code>
+```
 
 
 ### example usage
-<code language="xml">
-
+```
 $ java -jar mascotdatfile-3.2.11.jar 0.05 /tmp/test_peptidehitparser.txt /tmp/mascot/results/directory/F004071.dat
 
 	Processing /tmp/mascot/results/directory/F004071.dat
 	Successfully parsed 77 PSMs from 56 (1000) Queries above alpha 0.05
-
-</code>
+```
 
 ### example output
-
-<code language="xml">
-
+```
 	F004071.dat;3;51008_1.6.1mox_9087_210.mgf;3+;PAQEVYR;Ace-PAQ<Dam>EVYR-COOH;6.66;1;
 	F004071.dat;3;51008_1.6.1mox_9087_210.mgf;3+;PAQEVYR;PAQEVYR-COOH;6.66;2;
-
-</code>
-
+```
 
 ### notes
- * If you want to include -ALL- the peptidehits, then set alpha to '100000000' which will produce a negative confidence threshold. As the IonScore is by definition positive, all PeptideHits will be included. 
+If you want to include -ALL- the PeptideHits, then set alpha to '100000000' which will produce a negative confidence threshold. As the IonScore is by definition positive, all PeptideHits will be included.
+
+----
+
+## Using MascotDatfile in Maven
+MascotDatfile is hosted at our public maven repository.
+Add the following code into your `pom.xml` file:
+
+**Repository**
+```
+    <repositories>
+    <!-- Compomics Genesis Maven 2 repository -->
+        <repository>
+            <id>genesis-maven2-repository</id>
+            <name>Genesis maven2 repository</name>
+            <url>http://genesis.UGent.be/maven2</url>
+            <layout>default</layout>
+        </repository>
+    </repositories>
+```
+
+**Dependency**
+```
+ <dependencies>
+        <dependency>
+            <groupId>com.compomics</groupId>
+            <artifactId>mascotdatfile</artifactId>
+            <version>X.Y.Z</version>
+            <type>jar</type>
+      </dependency>
+</dependencies>
+```
+
+Update the version number (X.Y.Z) to latest released version.
+
+Note that the [repository](http://genesis.ugent.be/maven2/com/compomics/mascotdatfile/) can be manually accessed to download the *src* or *javadocs*.
