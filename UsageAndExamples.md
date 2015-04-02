@@ -90,14 +90,14 @@ Add the following code into your `pom.xml` file:
 
 **Dependency**
 ```
- <dependencies>
+    <dependencies>
         <dependency>
             <groupId>com.compomics</groupId>
             <artifactId>mascotdatfile</artifactId>
             <version>X.Y.Z</version>
             <type>jar</type>
-      </dependency>
-</dependencies>
+        </dependency>
+    </dependencies>
 ```
 
 Update the version number (X.Y.Z) to latest released version.
