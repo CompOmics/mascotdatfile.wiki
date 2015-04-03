@@ -2,7 +2,7 @@
 
  * [Introduction](#introduction)
  * [How to parse the peptide hits](#how-to-parse-the-peptide-hits)
- * [Using MascotDatfile in Maven](#using-mascotdatfile-in-maven)
+ * [Using MascotDatfile as a Maven dependecy](#using-mascotdatfile-as-a-maven-dependency)
  * [Example code](#example-code)
 
 ----
@@ -71,7 +71,7 @@ If you want to include -ALL- the PeptideHits, then set alpha to '100000000' whic
 
 ----
 
-## Using MascotDatfile in Maven
+## Using MascotDatfile as a Maven dependecy
 MascotDatfile is hosted at our public maven repository.
 Add the following code into your `pom.xml` file:
 
