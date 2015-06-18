@@ -1,4 +1,6 @@
-Starting from MascotDatfile version 3.0, all subsequent versions of the library are listed here.
+# Release notes
+
+*Starting from MascotDatfile version 3.0, all subsequent versions of the library are listed here.*
 
 ### 3.4.19 (21 January 2014)
  * Disabled the error logging in the `getAllSpectrumMatches` method in the `MascotIdfileReader` class.
