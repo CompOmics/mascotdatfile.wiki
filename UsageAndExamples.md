@@ -78,11 +78,19 @@ Add the following code into your `pom.xml` file:
 **Repository**
 ```
     <repositories>
-    <!-- Compomics Genesis Maven 2 repository -->
+        <!-- Compomics Genesis Maven 2 repository -->
         <repository>
             <id>genesis-maven2-repository</id>
             <name>Genesis maven2 repository</name>
             <url>http://genesis.UGent.be/maven2</url>
+            <layout>default</layout>
+        </repository>
+    
+        <!-- EBI Maven 2 repository -->
+        <repository>
+            <id>ebi-repo</id>
+            <name>The EBI Maven2 repository</name>
+            <url>http://www.ebi.ac.uk/~maven/m2repo</url>
             <layout>default</layout>
         </repository>
     </repositories>
