@@ -2,6 +2,11 @@
 
 *Starting from MascotDatfile version 3.0, all subsequent versions of the library are listed here.*
 
+### 3.5.0 (12 November 2016)
+ * Removed the references to the deprecated EBI Nexus repository.
+ * Fix issue #14.
+ * Updated utilities to version 4.8.7.
+
 ### 3.4.32 (12 October 2015)
  * Removed the peptide map from the IdfileReader to speed up the processing. 
  * Updated utilities to version 4.0.0.
