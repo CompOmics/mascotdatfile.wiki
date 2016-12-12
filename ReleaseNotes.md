@@ -4,7 +4,7 @@
 
 ### 3.5.0 (12 November 2016)
  * Removed the references to the deprecated EBI Nexus repository.
- * Fix issue #14.
+ * Fixed https://github.com/compomics/mascotdatfile/issues/14.
  * Updated utilities to version 4.8.7.
 
 ### 3.4.32 (12 October 2015)
