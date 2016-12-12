@@ -76,6 +76,7 @@ MascotDatfile is hosted at our public maven repository.
 Add the following code into your `pom.xml` file:
 
 **Repository**
+
 ```
     <repositories>
         <!-- Compomics Genesis Maven 2 repository -->
@@ -86,17 +87,31 @@ Add the following code into your `pom.xml` file:
             <layout>default</layout>
         </repository>
     
-        <!-- EBI Maven 2 repository -->
+        <!-- old EBI repository -->
         <repository>
-            <id>ebi-repo</id>
-            <name>The EBI Maven2 repository</name>
+            <id>ebi-repo</id> 
+            <name>The EBI internal repository</name>
             <url>http://www.ebi.ac.uk/~maven/m2repo</url>
-            <layout>default</layout>
+        </repository>
+
+        <!-- EBI repository -->
+        <repository>
+            <id>pst-release</id>
+            <name>EBI Nexus Repository</name>
+            <url>http://www.ebi.ac.uk/Tools/maven/repos/content/repositories/pst-release</url>
+        </repository>
+        
+        <!-- EBI SNAPSHOT repo -->
+        <repository>
+            <id>pst-snapshots</id>
+            <name>EBI Nexus Snapshots Repository</name>
+            <url>http://www.ebi.ac.uk/Tools/maven/repos/content/repositories/pst-snapshots</url>
         </repository>
     </repositories>
 ```
 
 **Dependency**
+
 ```
     <dependencies>
         <dependency>
